@@ -106,7 +106,7 @@ def test_cost_cap_stops_and_resumes(tmp_path):
     r = ExperimentRunner(merge(DEFAULTS, base))
     r.sample(); r.prepare(); r.run()
     rows = [json.loads(l) for l in open(tmp_path / "run" / "raw_outputs.jsonl")]
-    spent = sum(x["cost_usd"] for x in rows)
+    spent = sum(x["cost_usd"] for x in rows if not x["cached"])      # cached answers cost nothing
     assert 0 < len(rows) < 72 and spent <= 0.002                                     # never above the cap
     base["experiment"]["max_cost_usd"] = 1.0
     ExperimentRunner(merge(DEFAULTS, base)).run()

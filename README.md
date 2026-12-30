@@ -71,6 +71,7 @@ Hosted models are not deterministic, so answers will differ slightly from those 
 - Source was retrieved for 398 of the 500 functions. The analysers saw the whole file for 225 functions and the function alone for the other 275.
 - 119 of the 628 findings are one Cppcheck message about omitted return types that appears only for functions analysed alone. It is probably noise.
 - Semgrep reported nothing inside any sampled function.
+- `max_func_tokens` is 3000 in the GPT `run_info_*.json` files but 2500 in `configs/`. The sample was drawn with 2500; the GPT runs reused that sample, so their value was an unused default.
 - Token counts in `results/inputs/` are estimates (four characters per token). Those in `raw_outputs.jsonl` were reported by the model.
 
 ## Data and licences
