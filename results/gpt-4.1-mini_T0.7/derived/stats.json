@@ -1,0 +1,122 @@
+{
+  "n_samples": 500,
+  "n_pairs": 250,
+  "conditions": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "Bp",
+    "Cs"
+  ],
+  "incomplete_conditions": {},
+  "tests": {
+    "main": [
+      {
+        "comparison": "B vs A",
+        "acc_diff": 0.0040000000000000036,
+        "ci_low": -0.026000000000000023,
+        "ci_high": 0.03400000000000003,
+        "treatment_only_correct": 40,
+        "reference_only_correct": 38,
+        "p_mcnemar": 0.9099464518745242,
+        "pc_diff": -0.024000000000000007,
+        "p_mcnemar_pair_correct": 0.37708558747544885,
+        "p_mcnemar_holm": 1.0,
+        "p_mcnemar_pair_correct_holm": 1.0
+      },
+      {
+        "comparison": "C vs A",
+        "acc_diff": -0.006000000000000005,
+        "ci_low": -0.038000000000000034,
+        "ci_high": 0.026000000000000023,
+        "treatment_only_correct": 53,
+        "reference_only_correct": 56,
+        "p_mcnemar": 0.8481947835965664,
+        "pc_diff": -0.04000000000000001,
+        "p_mcnemar_pair_correct": 0.14330665429588407,
+        "p_mcnemar_holm": 1.0,
+        "p_mcnemar_pair_correct_holm": 0.7165332714794204
+      },
+      {
+        "comparison": "D vs A",
+        "acc_diff": -0.016000000000000014,
+        "ci_low": -0.050000000000000044,
+        "ci_high": 0.018000000000000016,
+        "treatment_only_correct": 56,
+        "reference_only_correct": 64,
+        "p_mcnemar": 0.5229909838899941,
+        "pc_diff": -0.032,
+        "p_mcnemar_pair_correct": 0.27995623852893914,
+        "p_mcnemar_holm": 1.0,
+        "p_mcnemar_pair_correct_holm": 1.0
+      },
+      {
+        "comparison": "D vs B",
+        "acc_diff": -0.020000000000000018,
+        "ci_low": -0.050000000000000044,
+        "ci_high": 0.014000000000000012,
+        "treatment_only_correct": 44,
+        "reference_only_correct": 54,
+        "p_mcnemar": 0.3633541876640534,
+        "pc_diff": -0.007999999999999993,
+        "p_mcnemar_pair_correct": 0.8679394004284404,
+        "p_mcnemar_holm": 1.0,
+        "p_mcnemar_pair_correct_holm": 1.0
+      },
+      {
+        "comparison": "D vs C",
+        "acc_diff": -0.010000000000000009,
+        "ci_low": -0.038000000000000034,
+        "ci_high": 0.020000000000000018,
+        "treatment_only_correct": 26,
+        "reference_only_correct": 31,
+        "p_mcnemar": 0.5966417603730826,
+        "pc_diff": 0.008000000000000007,
+        "p_mcnemar_pair_correct": 0.860050065908581,
+        "p_mcnemar_holm": 1.0,
+        "p_mcnemar_pair_correct_holm": 1.0
+      }
+    ],
+    "controls": [
+      {
+        "comparison": "B vs Bp",
+        "acc_diff": 0.0020000000000000018,
+        "ci_low": -0.020000000000000018,
+        "ci_high": 0.02399999999999991,
+        "treatment_only_correct": 23,
+        "reference_only_correct": 22,
+        "p_mcnemar": 1.0,
+        "pc_diff": 0.0,
+        "p_mcnemar_pair_correct": 1.0,
+        "p_mcnemar_holm": 1.0,
+        "p_mcnemar_pair_correct_holm": 1.0
+      },
+      {
+        "comparison": "C vs Cs",
+        "acc_diff": -0.0020000000000000018,
+        "ci_low": -0.026000000000000023,
+        "ci_high": 0.02200000000000002,
+        "treatment_only_correct": 27,
+        "reference_only_correct": 28,
+        "p_mcnemar": 1.0,
+        "pc_diff": -0.020000000000000004,
+        "p_mcnemar_pair_correct": 0.359283447265625,
+        "p_mcnemar_holm": 1.0,
+        "p_mcnemar_pair_correct_holm": 0.71856689453125
+      }
+    ]
+  },
+  "interaction": {
+    "interaction_acc": -0.014,
+    "ci_low": -0.054,
+    "ci_high": 0.032,
+    "p_bootstrap": 0.565,
+    "explanation": "(D - C) - (B - A) in accuracy: > 0 means context helps more when evidence is present (synergy); < 0 means the two overlap (redundancy).",
+    "D_minus_best_single": -0.020000000000000018,
+    "D_minus_best_single_ci": [
+      -0.051999999999999935,
+      0.010000000000000009
+    ]
+  }
+}

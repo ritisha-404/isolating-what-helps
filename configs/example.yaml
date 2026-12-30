@@ -1,0 +1,68 @@
+# Copy to config.yaml and edit. Relative paths are relative to this file.
+# Freeze this file (and commit it) before running the test split: it is part of the protocol.
+
+run_dir: ../runs/main                     # every output of this experiment goes here
+
+data:
+  primevul_file: ../data/primevul_test_paired.jsonl    # test split, paired version
+  dev_file: ../data/primevul_valid_paired.jsonl        # for prompt/parser tuning only
+  n_pairs: 500                         # 500 pairs = 1000 functions (see README: sample size)
+  dev_pairs: 50
+  seed: 42
+  strip_comments: true                 # comments can leak the fix ("CVE-...", "fix overflow")
+  max_func_tokens: 3000                # longer functions are excluded (reported in sampling_stats.json)
+
+source:
+  method: auto                         # github (API + raw files) for GitHub URLs, git otherwise
+  cache_dir: ../cache
+  workers: 4
+  min_source_match: 0.9                # fetched function must match the dataset's version
+
+context:
+  backend: auto                        # tree-sitter if installed, else regex fallback
+  max_tokens: 1500                     # fixed context budget (NFR-2)
+  priority: [macros, types, globals, callees, callers]
+
+static_analysis:
+  tools: [cppcheck, flawfinder, semgrep]
+  semgrep_config: p/c                  # registry ruleset; needs network the first time
+  max_findings: 15
+  timeout: 300
+
+experiment:
+  conditions: [A, B, C, D, Bp, Cs]     # Bp/Cs are the placebo controls
+  runs: 3                              # odd, so the majority vote never ties
+  workers: 4                           # parallel API calls; lower it if you hit rate limits
+  max_prompt_tokens: 8000
+
+llm:
+  # Any OpenAI-compatible endpoint (OpenAI, Ollama, vLLM, OpenRouter, Groq, Together, ...)
+  provider: openai
+  model: gpt-4o-mini
+  base_url: https://api.openai.com/v1
+  api_key_env: OPENAI_API_KEY          # name of the environment variable, not the key itself
+  temperature: 0.0                     # decide before the pilot; see README "Decoding"
+  max_tokens: 512
+  seed: 1234
+  json_mode: true
+  price_per_mtok_input: 0.15           # USD per million tokens, for the cost metric
+  price_per_mtok_output: 0.60
+
+  # Local model with Ollama instead (free, slower):
+  # provider: openai
+  # model: qwen2.5-coder:7b
+  # base_url: http://localhost:11434/v1
+  # api_key_env: ""
+  # price_per_mtok_input: 0
+  # price_per_mtok_output: 0
+
+  # Anthropic:
+  # provider: anthropic
+  # model: <model id>
+  # api_key_env: ANTHROPIC_API_KEY
+
+evaluation:
+  invalid_policy: negative             # unparseable answer counts as "not vulnerable"
+  bootstrap: 2000
+  seed: 7
+  top_k_lines: 3

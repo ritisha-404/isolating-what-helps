@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+# Test double that prints Cppcheck XML v2 on stderr.
+import re, sys
+path = sys.argv[-1]
+if "--version" in sys.argv: print("Cppcheck 2.13 (fake)"); sys.exit(0)
+errs = []
+for i, line in enumerate(open(path), 1):
+    if re.search(r"<=\s*\w+_MAX_NAME", line):
+        errs.append(("arrayIndexOutOfBounds", "error", "788", "Array index out of bounds.", i))
+    if re.search(r"\bfree\s*\(", line):
+        errs.append(("deallocuse", "error", "416", "Dereferencing pointer after it is deallocated.", i+1))
+    if "malloc(" in line:
+        errs.append(("nullPointerOutOfMemory", "warning", "476", "If memory allocation fails, then there is a possible null pointer dereference.", i+1))
+print('<?xml version="1.0" encoding="UTF-8"?>\n<results version="2">\n<cppcheck version="2.13"/>\n<errors>', file=sys.stderr)
+print('<error id="missingIncludeSystem" severity="information" msg="Include file not found"/>', file=sys.stderr)
+for rid, sev, cwe, msg, ln in errs:
+    print(f'<error id="{rid}" severity="{sev}" msg="{msg}" verbose="{msg}" cwe="{cwe}" file0="{path}"><location file="{path}" line="{ln}" column="5"/></error>', file=sys.stderr)
+print('</errors>\n</results>', file=sys.stderr)

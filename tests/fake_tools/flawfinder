@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+# Test double that prints Flawfinder-style CSV (real column layout) for a few risky calls.
+import csv, re, sys
+if "--version" in sys.argv: print("2.0.19 (fake)"); sys.exit(0)
+path = sys.argv[-1]
+rules = {"strcpy": (4, "CWE-120", "buffer"), "memcpy": (2, "CWE-120", "buffer"), "strncpy": (1, "CWE-120", "buffer")}
+w = csv.writer(sys.stdout)
+w.writerow(["File","Line","Column","DefaultLevel","Level","Category","Name","Warning","Suggestion","Note","CWEs","Context","Fingerprint","ToolVersion","RuleId","HelpUri"])
+for i, line in enumerate(open(path), 1):
+    for name, (lvl, cwe, cat) in rules.items():
+        m = re.search(r"\b%s\s*\(" % name, line)
+        if m:
+            w.writerow([path, i, m.start()+1, lvl, lvl, cat, name, f"Does not check for buffer overflows when copying ({name})", "", "", cwe, line.strip(), "x", "2.0.19", "FF1001", ""])

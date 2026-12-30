@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+/runs/
+/cache/
+/data/
+/toy_run/
+/config.yaml
+.env
